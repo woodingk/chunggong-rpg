@@ -1,0 +1,9 @@
+rules_version = '2';
+// 브라우저는 데이터베이스에 직접 닿을 수 없다. 모든 읽기와 쓰기는 서버 함수(api/)만 한다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

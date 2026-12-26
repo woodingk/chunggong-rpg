@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createState} from '../src/state.js';
+import {initSimulation} from '../src/simulation.js';
+import {startSport,stopSport,sportAction,updateSport,matchActors} from '../src/minigame.js';
+import {solveLaunch,sampleLaunch,advanceBall,launchBall,dribbleBall} from '../src/sports-ball.js';
+import {heldBall,updateBalls,predictShot} from '../src/physics.js';
+import {sportsKey,sportsFrame,sportsRelease,startSportsGame} from '../src/sports-input.js';
+import {HOOP,SPORT_STARTS,CHECK_LINE_Y} from '../src/sports-config.js';
+function game(type='soccer') {const s=createState('machine');initSimulation(s);s.scene='campus';Object.assign(s.player,type==='soccer'?{x:641,y:280}:{x:SPORT_STARTS.basketball.x,y:SPORT_STARTS.basketball.y});   /* Revision 96: 농구는 운동장 골대 앞 */startSport(s,type);return s;}
+function quiet(s){for(const a of s.sports.actors){a.cool=1e6;a.aiTarget={x:a.x,y:a.y};a.aiDecision=Infinity;}}
+test('match cannot start remotely or in another scene, and cannot duplicate players',()=>{const s=game();assert.equal(startSport(s,'soccer'),false);assert.equal(matchActors(s).length,18);stopSport(s);s.player.x=100;assert.equal(startSport(s,'soccer'),false);assert.equal(startSport(s,'basketball'),false);});
+test('confirmed start rejects missing confirmation and cancelling does not start a match',()=>{const s=game();stopSport(s);const g={state:s,ui:{sportPending:null},emit:()=>{}};assert.equal(startSportsGame(g,'soccer'),false);assert.equal(s.sports,undefined);});
+test('pass launches a ground ball, releases possession and avoids immediate recollection',()=>{const s=game();quiet(s);const m=s.sports,b=m.ball;assert.ok(sportAction(s,'pass'));assert.equal(m.owner,null);assert.equal(b.z,0);assert.ok(b.cooldown>0);updateSport(s,.05);assert.equal(m.owner,null);assert.equal(b.z,0);assert.equal(heldBall(s),null);});
+test('soccer cross is higher than a shot and basketball rejects the cross key',()=>{const from={x:642,y:260,z:0},target={x:642,y:130,z:0};const shot=solveLaunch('soccer',from,target,.8),cross=solveLaunch('soccer',from,target,.8,'cross');assert.ok(cross.vz>shot.vz*2);assert.ok(cross.groundTime>shot.groundTime);assert.equal(sportAction(game('basketball'),'cross'),false);});
+test('both soccer goal lines update only match score and reset to the other team',()=>{for(const [team,y,vy] of [[0,106,-50],[1,379,50]]){const s=game();quiet(s);const m=s.sports;m.owner=null;Object.assign(m.ball,{x:642,y,z:0,vx:0,vy,vz:0,held:false,flight:null,cooldown:1});updateSport(s,.04);assert.equal(m.score[team],1);assert.ok(m.resetTimer>0);assert.equal(s.stats.goals||0,0);for(let i=0;i<31;i++)updateSport(s,.04);assert.equal(m.actors.find(a=>a.id===m.owner).team,1-team);}});
+test('a fully charged basketball shot crosses the actual rim descending and scores once',()=>{const s=game('basketball');quiet(s);const m=s.sports;assert.ok(sportAction(s,'shoot',{aim:{target:HOOP,targetZ:12},power:1}));for(let i=0;i<300;i++)updateSport(s,.01);assert.deepEqual(m.score,[2,0]);assert.equal(m.attackTeam,1);assert.equal(s.stats.goals||0,0);});
+test('basketball near miss deflects at the rim and does not score',()=>{const s=game('basketball');quiet(s);const m=s.sports;sportAction(s,'shoot',{aim:{target:{x:HOOP.x+4,y:HOOP.y},targetZ:12},power:1});let rim=false;for(let i=0;i<190;i++){updateSport(s,.01);if(m.notice?.includes('림을 맞'))rim=true;}assert.ok(rim);assert.deepEqual(m.score,[0,0]);});
+test('basketball turnover requires an outer check before shooting',()=>{const s=game('basketball');quiet(s);const m=s.sports,a=m.actors.find(x=>x.id===m.controlled),rival=m.actors.find(x=>x.team===1);Object.assign(rival,{x:a.x+1,y:a.y});Object.assign(m.ball,{x:a.x,y:a.y,z:1,cooldown:0});m.owner=rival.id;m.attackTeam=1;a.cool=0;assert.ok(sportAction(s,'take'));assert.equal(m.needsClear,true);assert.equal(sportAction(s,'shoot'),false);a.y=CHECK_LINE_Y+3;updateSport(s,.01);assert.equal(m.needsClear,false);assert.ok(sportAction(s,'shoot'));});
+test('preview and runtime use identical flight and rolling samples through landing',()=>{for(const type of ['soccer','basketball']){const from={x:30,y:50,z:type==='soccer'?0:7},aim={x:.8,y:-.6};const preview=predictShot(type,.65,from,aim,0),b={};launchBall(b,preview.plan,0,'test');for(let i=0;i<360;i++){advanceBall(b,1/120);const q=preview.at((i+1)/120);for(const key of ['x','y','z'])assert.ok(Math.abs(b[key]-q[key])<1e-8);}}});
+test('frame-independent dribble follow gives the same position at different frame rates',()=>{const a={id:'a',x:10,y:10,facing:{x:1,y:0},moving:true,travel:0};const balls=[30,60,120].map(fps=>{const b={x:0,y:0};for(let i=0;i<fps;i++)dribbleBall(b,a,'soccer',1/fps);return b;});assert.ok(Math.abs(balls[0].x-balls[2].x)<1e-10);assert.equal(balls[1].z,0);});
+test('Q/R/F and menus do not reach RPG handlers while playing; E crosses only in soccer',()=>{const s=game();const g={state:s,running:true,ui:{dialog:{open:false}},keys:new Set(),charge:null};for(const key of ['q','r','f','i']){let blocked=false;assert.equal(sportsKey(g,{key,repeat:false,preventDefault:()=>blocked=true}),true);assert.ok(blocked);}assert.equal(s.effects?.length||0,0);});
+test('losing possession or cancelling charge removes preview and charging state',()=>{const s=game();const g={state:s,renderer:{charge:{}},charge:null};s.sports.charging=true;sportsFrame(g,.1,false);assert.equal(s.sports.charging,false);assert.equal(g.renderer.charge,null);g.charge={t:.2};s.sports.owner=null;sportsFrame(g,.1,false);assert.equal(g.charge,null);});
+test('release reuses the exact displayed plan rather than solving again',()=>{const s=game(),plan=solveLaunch('soccer',s.sports.ball,{x:642,y:150,z:0},.5);const g={state:s,charge:{t:.5,aim:{target:{x:700,y:300}}},renderer:{charge:{plan}},emit:()=>{}};sportsRelease(g);assert.equal(s.sports.ball.flight.plan,plan);assert.equal(g.charge,null);});
+test('after exit resting ball stays a start point rather than a carried sports ball',()=>{const s=game();sportAction(s,'shoot');stopSport(s);updateBalls(s);assert.equal(heldBall(s),null);assert.equal(s.balls[0].held,false);assert.equal(matchActors(s).length,0);});
+test('a selected pass receiver holds its rendezvous point and catches the pass',()=>{
+ for(const type of ['soccer','basketball']){
+  const s=game(type);quiet(s);const m=s.sports,carrier=m.actors.find(a=>a.id===m.controlled),mate=m.actors.find(a=>a.team===0&&!a.keeper&&a!==carrier);
+  Object.assign(mate,{x:carrier.x+(type==='basketball'?-16:18),y:carrier.y-18,cool:0,aiDecision:0});   // Revision 96: 운동장 농구 코트(폭 34)는 골대 서쪽이 넓다
+  assert.ok(sportAction(s,'pass',{aim:{target:mate}}));
+  for(let i=0;i<180&&m.owner!==mate.id;i++)updateSport(s,1/120);
+  assert.equal(m.owner,mate.id,type+' receiver catches');assert.equal(m.controlled,carrier.id,type+' 조작은 홍길동에 그대로(Revision 94)');
+ }
+});

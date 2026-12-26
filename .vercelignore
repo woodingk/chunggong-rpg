@@ -1,0 +1,17 @@
+*.zip
+Claude outputs/
+참고자료/
+equipment-catalog/
+monster-sprites/
+tests/
+supabase/
+.codegraph/
+.omo/
+.git/
+debug.log
+*.err
+task1-*.log
+게임 실행.cmd
+DESIGN.md
+README.md
+dist-offline/

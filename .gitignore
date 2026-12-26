@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.codegraph/
+.omo/
+.vercel/
+.env
+.env.*
+*.zip
+debug.log
+*.err
+task1-*.log
+dist-offline/
+# Firebase 비공개 키(절대 올리지 않기)
+*firebase-adminsdk*.json
+*service-account*.json
+*serviceAccount*.json

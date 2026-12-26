@@ -1,0 +1,25 @@
+{
+  "name": "chungju-school-week",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:server": "node scripts/emulator.mjs --test",
+    "dev:online": "node scripts/emulator.mjs --serve",
+    "build:offline": "node scripts/build-offline.mjs"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^9.4.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

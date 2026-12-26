@@ -1,0 +1,88 @@
+/* CHMR Online UI additions — matches existing warm cream / forest green pixel RPG aesthetic */
+.online-form{display:grid;gap:10px;margin:12px 0;text-align:left}
+.online-field{display:grid;gap:4px;font-size:13px;color:var(--ink,#22312a)}
+.online-field span{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.online-field small{font-weight:400;color:var(--muted,#5a6b63);font-size:11px}
+.online-form input{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid var(--line,#c7cfc1);border-radius:8px;background:#fffdf7;color:#1e2b24;font:inherit;font-size:14px}
+.online-form input:focus{outline:2px solid #315f50;border-color:#315f50}
+.online-error{color:#b42318;background:#fef3f2;border:1px solid #fecdca;padding:8px 10px;border-radius:8px;font-size:13px;margin:4px 0}
+.online-ok{color:#155724;background:#edf7ed;border:1px solid #b7dfbe;padding:8px 10px;border-radius:8px;font-size:13px;margin:4px 0}
+.online-alert{padding:12px 14px;border-radius:10px;margin:10px 0;text-align:left;font-size:13px}
+.online-alert.warn{background:#fff8e6;border:1.5px solid #e0b95a;color:#5a410b}
+.online-alert strong{display:block;margin-bottom:4px}
+.online-notice-strip{display:grid;gap:6px;margin:10px 0;text-align:left}
+.notice-pill{background:#f1f6ee;border:1px solid #c6d8c3;border-radius:8px;padding:7px 10px;font-size:12.5px;color:#274437}
+.notice-pill b{display:inline-block;background:#315f50;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;margin-right:6px}
+.online-resume-box,.online-summary-pill{background:#f3f6ef;border:1.5px solid #c8d6c4;border-radius:10px;padding:10px 14px;margin:10px 0;text-align:left}
+.online-resume-box small,.online-summary-pill small{display:block;color:#54675d;font-size:12px}
+.online-footnote{font-size:11.5px;line-height:1.5;margin-top:10px}
+.recovery-box{background:#1e2c26;color:#f5f2e6;border-radius:10px;padding:16px;text-align:center;margin:12px 0;display:grid;gap:12px}
+.recovery-box code{font-family:ui-monospace,Consolas,monospace;font-size:21px;letter-spacing:2px;font-weight:800;color:#f5d57a;user-select:all}
+.online-depts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.online-combat-style{background:#f4f7f1;border:1px solid #cbd6c8;border-radius:10px;padding:12px;margin:10px 0}
+.nickname-stage{background:#f4f7f0;border:2px solid #315f50;border-radius:12px;padding:20px 16px;text-align:center;margin:14px 0;display:grid;gap:8px}
+.nickname-preview{font-size:26px;color:#1e4135;letter-spacing:.5px}
+
+/* HUD online additions */
+.online-hud-bar{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:11.5px}
+#online-save-badge{padding:2px 8px;border-radius:999px;background:rgba(49,95,80,.15);color:#23493c;font-weight:700;font-size:11px}
+#online-save-badge[data-tone="saving"]{background:#fff3cd;color:#7a5600}
+#online-save-badge[data-tone="err"],#online-save-badge[data-tone="offline"]{background:#fde2e1;color:#9b1c1c}
+#playerlevel{display:block;font-size:11px;color:#3d5c4e;margin-top:2px;font-weight:600}
+
+/* Rankings & Public Character Inspection */
+.rank-top-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.rank-me-card{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#e8f2ea;border:1.5px solid #315f50;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:13.5px}
+.rank-table-wrap{max-height:340px;overflow:auto;border:1px solid var(--line,#d1d8cc);border-radius:10px;background:#fffdf8}
+.rank-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.rank-table th{position:sticky;top:0;background:#eef3ea;padding:8px 10px;text-align:left;font-size:12px;color:#3e5449;border-bottom:1px solid #d1d8cc}
+.rank-table td{padding:7px 10px;border-bottom:1px solid #edf0e8}
+.rank-row.is-me{background:#eef7f0}
+.rank-num{width:54px;font-weight:800;color:#2e5547}
+.rank-name-btn{background:none;border:0;padding:0;color:#1d392f;cursor:pointer;text-align:left;font:inherit}
+.rank-name-btn:hover strong{text-decoration:underline}
+.rank-score{text-align:right;font-variant-numeric:tabular-nums}
+.dept-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef2eb;color:#334c40;font-size:11.5px;font-weight:600}
+.rank-weeks{margin:6px 0;align-items:center}
+
+.inspect-grid{display:grid;grid-template-columns:180px 1fr;gap:16px;margin:10px 0}
+.inspect-avatar-card{background:#f3f7ef;border:1.5px solid #c7d6c3;border-radius:12px;padding:14px;display:grid;justify-items:center;gap:6px;text-align:center}
+.inspect-avatar-card canvas{border-radius:10px;border:1px solid #cad5c7;image-rendering:pixelated}
+.inspect-details h3{margin:8px 0 6px;font-size:13.5px;color:#2e5144}
+.inspect-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.inspect-stats div{background:#f6f8f2;border:1px solid #dce2d6;border-radius:8px;padding:8px;text-align:center}
+.inspect-stats small{display:block;font-size:11px;color:#5a6d63}
+.inspect-profs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e1e6db;font-size:12px}
+.inspect-profs span{background:#f3f6ef;padding:4px 8px;border-radius:6px}
+.empty-gear-dot{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:6px;background:#ecefe8;color:#7a8980}
+
+.notice-card{background:#fafcf7;border:1px solid #d4ddd0;border-radius:10px;padding:12px 14px;margin:8px 0}
+.notice-card-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.settings-section{border-top:1px solid #dde3d7;padding-top:10px;margin-top:10px;text-align:left}
+.settings-section h3{margin:0 0 6px;font-size:14px;color:#264438}
+.danger-btn{background:#b42318!important;color:#fff!important;border-color:#912018!important}
+
+/* Offline overlay */
+.online-overlay{position:fixed;inset:0;z-index:90;background:rgba(19,31,26,.72);display:grid;place-items:center;padding:16px}
+.online-overlay-card{background:#fffdf7;border:2px solid #315f50;border-radius:14px;padding:22px;max-width:420px;text-align:center;color:#20322a;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+
+/* Mobile touch controls (only visible on touch / narrow screens) */
+#mobile-controls{display:none;position:fixed;inset:auto 14px 18px 14px;z-index:25;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.touch-pad,.touch-actions{pointer-events:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+.touch-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px}
+.touch-pad button,.touch-actions button{background:rgba(255,253,245,.82);border:1.5px solid rgba(49,95,80,.6);border-radius:10px;color:#1e3a30;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.touch-pad button:active,.touch-actions button:active{background:#315f50;color:#fff}
+.touch-actions{display:grid;grid-template-columns:repeat(2,52px);gap:6px}
+.touch-actions button{height:44px}
+@media (pointer:coarse),(max-width:820px){
+  #mobile-controls.active{display:flex}
+  .inspect-grid{grid-template-columns:1fr}
+  .inspect-stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* 로그인 없이 혼자 하기: 온라인에서만 쓰는 버튼과 표시를 숨긴다 */
+body[data-play="offline"] .online-only{display:none!important}
+
+/* 온라인 상태창은 레벨 줄이 있어 더 높다. 스킬 버튼이 가려지지 않게 그만큼 올린다. */
+#hptext{white-space:nowrap}
+@media(min-width:721px){body[data-play="online"] .skillbar{bottom:200px}}
