@@ -270,7 +270,7 @@ export function renderRankings(ui, data, { scope, category, weekStart = null }) 
 
   const myCard = me
     ? `<div class="rank-me-card"><span>내 순위</span><strong>${me.rank ? `${me.rank}위` : '순위권 외'}</strong><span>${esc(me.nickname)} · ${esc(affiliationName(me.affiliation))}</span><b>${esc(formatScore(category, me.score))}</b></div>`
-    : `<div class="rank-me-card"><span>내 순위</span><small>이번 주 기록이 아직 없습니다. 사냥이나 탐방으로 기록을 남겨보세요!</small></div>`;
+    : `<div class="rank-me-card"><span>내 순위</span><small>${scope === 'weekly' ? '이번 주 기록이 아직 없습니다. 사냥이나 탐방으로 기록을 남겨보세요!' : '아직 집계 전입니다. 새 기록은 5~10분 안에 순위에 오릅니다.'}</small></div>`;
 
   const weekSelector = scope === 'weekly' && weeks.length > 0
     ? `<div class="row rank-weeks"><small>주차 선택 (최근 4주 · 월요일 00:00 KST 초기화):</small>${weeks.slice(0, 4).map(w => `<button class="${(weekStart || data.week_start) === w ? 'selected' : ''}" data-action="online-rank-week" data-value="${esc(w)}">${esc(w)}</button>`).join('')}</div>`

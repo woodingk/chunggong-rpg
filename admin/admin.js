@@ -418,7 +418,7 @@ function bindEvents() {
   root.querySelectorAll('[data-r-scope]').forEach(b => { b.onclick = () => { state.rankScope = b.dataset.rScope; state.rankCat = state.rankScope === 'weekly' ? 'xp_gained' : 'level'; loadTab('rankings'); }; });
   root.querySelectorAll('[data-r-cat]').forEach(b => { b.onclick = () => { state.rankCat = b.dataset.rCat; loadTab('rankings'); }; });
   const rRef = root.querySelector('#r-force-refresh');
-  if (rRef) rRef.onclick = async () => { state.data.rankings = await api('rankings', { scope: state.rankScope, category: state.rankCat, force_refresh: true }); toast('랭킹을 즉시 재집계했습니다.'); render(); };
+  if (rRef) rRef.onclick = async () => { state.data.rankings = await api('rankings', { scope: state.rankScope, category: state.rankCat, force_refresh: true }); toast('랭킹을 다시 집계했습니다. 학생 화면에는 5분 안에 보입니다.'); render(); };
 
   const fGrant = root.querySelector('#f-grant');
   const grantKey = crypto.randomUUID();
